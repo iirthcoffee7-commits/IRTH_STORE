@@ -1,0 +1,215 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بن إرث | القهوة المختصة</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --earth-green: #0d5f5b; 
+            --gold-accent: #f7d5b4; 
+            --cream-bg: #fdfaf5; 
+            --white: #ffffff; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--cream-bg); line-height: 1.6; }
+
+        /* الهيدر */
+        header {
+            background: var(--white);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            height: 80px;
+        }
+        .logo-img { height: 60px; width: auto; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { text-decoration: none; color: #333; font-weight: bold; }
+
+        .cart-btn { 
+            background: #fff; color: var(--earth-green); border: 2px solid var(--earth-green);
+            padding: 8px 15px; border-radius: 50px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; transition: 0.3s;
+        }
+
+        /* الهيرو */
+        .hero { padding: 50px 5%; text-align: center; background: #f2ede4; }
+        .hero h1 { font-family: 'Amiri', serif; color: var(--earth-green); font-size: 2.5rem; }
+        .hero-img-container { width: 100%; max-width: 500px; margin: 20px auto; }
+        .hero-img-container img { width: 100%; border-radius: 15px; }
+
+        /* شبكة المنتجات - الحل النهائي للاب توب */
+        .container { padding: 40px 5%; max-width: 1300px; margin: 0 auto; }
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); /* 4 منتجات في السطر للكمبيوتر */
+            gap: 20px; 
+        }
+
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            display: flex; flex-direction: column; border: 1px solid #eee;
+            transition: 0.3s; height: 100%;
+        }
+
+        /* ضبط الصور لتجنب التراكم فوق بعضها */
+        .img-box { 
+            width: 100%; 
+            height: 220px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 10px;
+            background: #fff;
+        }
+        .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .product-info { padding: 15px; text-align: center; flex-grow: 1; }
+        .price { color: var(--earth-green); font-weight: 800; font-size: 1.2rem; display: block; margin: 10px 0; }
+        
+        .btn-add { 
+            background: linear-gradient(135deg, var(--earth-green), #0a4d4a);
+            color: white; border: none; width: 100%; padding: 12px; border-radius: 10px;
+            cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+
+        /* التجاوب مع الموبايل */
+        @media (max-width: 1024px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { 
+            .products-grid { grid-template-columns: 1fr; } 
+            header { flex-direction: column; height: auto; padding: 10px; }
+            nav ul { margin: 10px 0; }
+        }
+
+        #checkout-section { display: none; padding: 30px 5%; max-width: 600px; margin: 20px auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.jpg" alt="بن إرث" class="logo-img">
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#main-grid">المنتجات</a></li>
+                <li><a href="#checkout-section">طلباتي</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="showCheckout()">🛒 <span id="count">0</span> طلبات</button>
+    </header>
+
+    <section class="hero">
+        <h1>قهوة مختصة تليق بك.</h1>
+        <p>من مزارع العالم إلى فنجانك في بورسعيد</p>
+        <div class="hero-img-container">
+            <img src="hero-bg (2).jpg" alt="خلفية بن إرث">
+        </div>
+    </section>
+
+    <div class="container" id="main-grid">
+        <h2 style="text-align: center; margin-bottom: 30px; color: var(--earth-green);">قائمة منتجات إرث</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="img-box"><img src="coffee-bag.jpg"></div>
+                <div class="product-info">
+                    <h3>بن إرث إثيوبي</h3>
+                    <span class="price">280 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('بن إرث إثيوبي', 280)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="coffee-bag.jpg"></div>
+                <div class="product-info">
+                    <h3>بن إرث كولومبي</h3>
+                    <span class="price">320 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('بن إرث كولومبي', 320)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="coffee-bag.jpg"></div>
+                <div class="product-info">
+                    <h3>بن إرث برازيلي</h3>
+                    <span class="price">250 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('بن إرث برازيلي', 250)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="coffee-bag.jpg"></div>
+                <div class="product-info">
+                    <h3>خلطة إرث إسبريسو</h3>
+                    <span class="price">270 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('خلطة إسبريسو', 270)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="kanaka.jpg"></div>
+                <div class="product-info">
+                    <h3>كنكة نحاس يدوية</h3>
+                    <span class="price">450 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('كنكة نحاس', 450)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="sibritaya.png"></div>
+                <div class="product-info">
+                    <h3>سبرتاية نحاس كلاسيك</h3>
+                    <span class="price">380 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('سبرتاية نحاس', 380)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="grinder.jpg"></div>
+                <div class="product-info">
+                    <h3>مطحنة يدوية خشبية</h3>
+                    <span class="price">600 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('مطحنة يدوية', 600)">إضافة للطلب</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box"><img src="french-press.jpg"></div>
+                <div class="product-info">
+                    <h3>فرنش برس - إرث</h3>
+                    <span class="price">480 ج.م</span>
+                    <button class="btn-add" onclick="addToCart('فرنش برس', 480)">إضافة للطلب</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section id="checkout-section">
+        <h2 style="color: var(--earth-green);">ملخص طلبك</h2>
+        <div id="order-summary" style="margin: 20px 0; border-top: 1px solid #eee; padding-top: 10px;"></div>
+        <form id="order-form">
+            <input type="text" id="user_name" class="form-input" placeholder="الاسم" required>
+            <input type="tel" id="user_phone" class="form-input" placeholder="رقم الموبايل" required>
+            <textarea id="user_address" class="form-input" placeholder="العنوان بالتفصيل"></textarea>
+            <button type="submit" class="btn-add">إرسال الطلب عبر البريد</button>
+            <button type="button" onclick="sendWhatsApp()" style="background:#25D366; margin-top:10px;" class="btn-add">تواصل واتساب</button>
+        </form>
+    </section>
+
+    <footer style="background: var(--earth-green); color: white; padding: 20px; text-align: center; margin-top: 40px;">
+        <p>بن إرث - بورسعيد &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
